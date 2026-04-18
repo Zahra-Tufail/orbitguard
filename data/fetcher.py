@@ -17,10 +17,10 @@ from urllib3.util.retry import Retry
 DEFAULT_TLE_URL = "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle"
 FALLBACK_TLE_URLS = [
     "https://www.celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+    "https://celestrak.com/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+    "https://www.celestrak.com/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
     "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
-    "https://www.celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
-    "https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle",
-    "https://www.celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=tle",
+    "https://celestrak.com/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
 ]
 
 # Required headers for CelesTrak text endpoints.
@@ -41,11 +41,11 @@ def _build_retry_session() -> requests.Session:
 
     session = requests.Session()
     retry = Retry(
-        total=3,
-        connect=3,
-        read=3,
-        status=3,
-        backoff_factor=1.0,
+        total=1,
+        connect=1,
+        read=1,
+        status=1,
+        backoff_factor=0.4,
         status_forcelist=(429, 500, 502, 503, 504),
         allowed_methods=frozenset(["GET"]),
         raise_on_status=False,
@@ -78,7 +78,7 @@ def _fetch_tle_catalog_cached(url: str, limit: int) -> list[dict[str, str]]:
     """Fetch one TLE URL and cache only successful, non-empty catalogs."""
 
     with _build_retry_session() as session:
-        response = session.get(url, headers=HEADERS, timeout=(10, 35))
+        response = session.get(url, headers=HEADERS, timeout=(4, 12))
         response.raise_for_status()
 
     catalog = _parse_tle_catalog(response.text, limit)
