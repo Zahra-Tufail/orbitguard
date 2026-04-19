@@ -84,17 +84,3 @@ Trains scikit-learn IsolationForest on 4 orbital features:
 
 Objects with unusual combinations are flagged as anomalous/unpredictable.
 
-## CV Description
-
-> "Built OrbitGuard, a real-time space debris collision risk analyzer using live TLE orbital data from CelesTrak (18,000+ tracked objects). Applied SGP4 orbital propagation to compute trajectories, Monte Carlo simulation to estimate collision probability under TLE uncertainty, and scikit-learn Isolation Forest for anomalous orbit detection. Deployed as an interactive Streamlit web app with a live 3D Plotly globe, publicly accessible at [your-url].streamlit.app."
-
-## License
-
-MIT — Open source, free to use and modify.
-
-## Support
-
-- **Streamlit Docs:** https://docs.streamlit.io
-- **SGP4 Documentation:** https://github.com/brandon-rhodes/python-sgp4
-- **CelesTrak:** https://celestrak.org
-
