@@ -15,49 +15,8 @@ OrbitGuard is a Streamlit dashboard that fetches live TLE data from CelesTrak, p
 - **Risk dashboard** with tables, charts, and real-time metrics
 - **Free tier optimized** for Streamlit Community Cloud
 
-## Quick Start — Local Development
 
-### 1. Clone and Install
 
-```bash
-git clone https://github.com/YOUR_USERNAME/orbitguard.git
-cd orbitguard
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-### 2. Run Locally
-
-```bash
-streamlit run app.py
-```
-
-Visit `http://localhost:8501` in your browser.
-
-### 3. Interact
-
-- Adjust forecast window, conjunction threshold, Monte Carlo simulations
-- View live 3D globe with object positions
-- Explore conjunction pairs and collision probabilities
-- Analyze anomalous objects detected by ML
-
-## Deployment to Streamlit Cloud
-
-### One-Click Deployment
-
-1. **Create public GitHub repo** named `orbitguard`
-2. **Push this code** to `main` branch
-3. **Sign in** to [https://share.streamlit.io](https://share.streamlit.io)
-4. **Click "New app"** → select `YOUR_USERNAME/orbitguard`
-5. **Wait 3-5 minutes** for deployment
-
-Your app gets a public URL: `https://your-username-orbitguard.streamlit.app`
-
-### Deployment Guides
-
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)** — Complete step-by-step guide with troubleshooting
-- **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** — Quick reference, optimizations, and FAQ
 
 ## Project Structure
 
